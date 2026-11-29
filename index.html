@@ -25,7 +25,7 @@ dialog{border:0;border-radius:14px;padding:20px;width:min(480px,94vw)}dialog::ba
 </style></head><body>
 <div id="cfg" class="warn" hidden>Isi <b>SUPABASE_URL</b> dan <b>SUPABASE_KEY</b> (anon public key) di bagian script index.html.</div>
 <div id="login"><form id="lf"><h2>Absensi Guru Madrasah</h2><p style="color:#5d6b82;margin-top:0">Tahun Pelajaran 2026/2027 · Kurikulum Merdeka</p>
-<label>Email</label><input id="em" type="email" required><label>Kata sandi</label><input id="pw" type="password" minlength="6" required>
+<label>Email (bukan nama pengguna)</label><input id="em" type="email" required placeholder="nama@email.com"><label>Kata sandi</label><input id="pw" type="password" minlength="6" required>
 <p><button class="btn gold" style="width:100%">Masuk</button></p><p><button type="button" class="btn ghost" id="su" style="width:100%">Daftar akun baru</button></p>
 <p style="font-size:12px;color:#5d6b82">Pengguna pertama yang mendaftar menjadi Admin, berikutnya Kepala Madrasah (hanya lihat).</p></form></div>
 <div id="app" hidden><aside id="sb"><b id="bn">Madrasah</b><nav id="nav"></nav><a id="out" style="color:#f4e7b4;margin-top:16px">Keluar</a></aside>
@@ -44,13 +44,13 @@ if(!SUPABASE_URL||!SUPABASE_KEY){$('#cfg').hidden=false}
 const sb=SUPABASE_URL?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 let me=null,S={},G=[],view='dashboard';const can=()=>me&&me.role==='admin';
 function toast(m,bad){const t=document.createElement('div');t.textContent=m;if(bad)t.className='e';$('#toast').append(t);setTimeout(()=>t.remove(),3500)}
-const ok=(r,msg)=>{if(r.error){toast(r.error.message.includes('duplicate')?'Data ganda: NIK/NPK atau absensi sudah ada':r.error.message,1);return false}if(msg)toast(msg);return true};
+const ok=(r,msg)=>{if(r.error){const m=r.error.message||'';toast(m.includes('duplicate')?'Data ganda: NIK/NPK atau absensi sudah ada':m.includes('Email not confirmed')?'Email belum dikonfirmasi. Buka email konfirmasi dari Supabase, atau matikan Confirm email di Authentication > Providers > Email.':m.includes('Invalid login')?'Email atau kata sandi salah, atau akun belum terdaftar. Gunakan EMAIL (bukan "admin") dan klik Daftar akun baru dulu.':m,1);return false}if(msg)toast(msg);return true};
 const modal=h=>{$('#dlg').innerHTML=h;$('#dlg').showModal()},closeM=()=>$('#dlg').close();
 $('#lf').onsubmit=async e=>{e.preventDefault();if(!sb)return;const r=await sb.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});ok(r)&&boot()};
 $('#su').onclick=async()=>{if(!sb)return;const r=await sb.auth.signUp({email:$('#em').value,password:$('#pw').value});if(ok(r)){toast('Akun dibuat. Jika diminta, konfirmasi email lalu masuk.');if(r.data.session)boot()}};
 $('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};$('#mb').onclick=()=>$('#sb').classList.toggle('open');
 async function boot(){const u=(await sb.auth.getUser()).data.user;if(!u)return;
- me=(await sb.from('profiles').select('*').eq('id',u.id).single()).data||{role:'kepala',email:u.email};
+ me=(await sb.from('profiles').select('*').eq('id',u.id).single()).data;if(!me){me={role:'kepala',email:u.email};toast('Profil peran tidak ditemukan. Jalankan perintah perbaikan admin di SQL Editor (lihat panduan).',1)}
  await load();$('#login').hidden=true;$('#app').hidden=false;
  $('#nav').innerHTML=[['dashboard','🏫 Dashboard'],['guru','👩‍🏫 Data Guru'],['absensi','📝 Absensi Guru'],['rekap','📊 Rekapitulasi dan Laporan'],['pengaturan','⚙️ Pengaturan'],['riwayat','🕘 Riwayat Perubahan']].map(([k,v])=>`<a data-k="${k}">${v}</a>`).join('');
  $('#nav').onclick=e=>{if(e.target.dataset.k){go(e.target.dataset.k);$('#sb').classList.remove('open')}};go('dashboard')}
