@@ -17,7 +17,7 @@ main{padding:20px;min-width:0}.hero{background:linear-gradient(120deg,var(--navy
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:12px}.bar>div{min-width:140px}.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
 table{border-collapse:collapse;width:100%;min-width:560px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{background:var(--navy);color:#fff;white-space:nowrap}
 .warn{background:#fff7e0;border-left:4px solid var(--gold);padding:8px 12px;border-radius:6px;margin:6px 0}
-#toast{position:fixed;right:14px;bottom:14px;display:grid;gap:8px;z-index:99}#toast div{padding:10px 16px;border-radius:8px;color:#fff;background:#1b7f4b}#toast .e{background:#b3261e}
+#toast{position:fixed;right:14px;bottom:14px;display:grid;gap:8px;z-index:999}#toast div{padding:10px 16px;border-radius:8px;color:#fff;background:#1b7f4b}#toast .e{background:#b3261e}
 dialog{border:0;border-radius:14px;padding:20px;width:min(480px,94vw)}dialog::backdrop{background:#0b254599}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .top{display:none}#kop{display:none}
 @media(max-width:800px){#app{grid-template-columns:1fr}aside{position:fixed;left:-250px;width:240px;z-index:40;transition:left .2s}aside.open{left:0}.top{display:flex;gap:10px;align-items:center;background:var(--navy);color:#fff;padding:10px 14px}.row2{grid-template-columns:1fr}}
@@ -31,23 +31,28 @@ dialog{border:0;border-radius:14px;padding:20px;width:min(480px,94vw)}dialog::ba
 <div id="app" hidden><aside id="sb"><b id="bn">Madrasah</b><nav id="nav"></nav><a id="out" style="color:#f4e7b4;margin-top:16px">Keluar</a></aside>
 <div><div class="top"><button class="btn gold sm" id="mb">☰</button><b>Absensi Guru Madrasah</b></div><main id="main"></main></div></div>
 <div id="toast"></div><dialog id="dlg"></dialog>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
 <script>
-const SUPABASE_URL='',SUPABASE_KEY=''; // <-- isi dari Supabase: Project Settings > API
+const SUPABASE_URL='https://xnpxcwhbqwyvgdvlfrwl.supabase.co',SUPABASE_KEY='sb_publishable_29xF4VAgG6jLgUTfULYR5g_UhNBhbk_'; // <-- isi dari Supabase: Project Settings > API
 'use strict';
 const $=s=>document.querySelector(s),p2=n=>String(n).padStart(2,'0');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ST=['Hadir','Terlambat','Izin','Sakit','Dinas luar','Cuti','Tanpa keterangan'];
 const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),today=()=>iso(new Date());
 const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)},fmt=s=>s?D(s).toLocaleDateString('id-ID'):'-';
-if(!SUPABASE_URL||!SUPABASE_KEY){$('#cfg').hidden=false}
-const sb=SUPABASE_URL?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+let sb=null,CFGERR='';
+if(!SUPABASE_URL||!SUPABASE_KEY){$('#cfg').hidden=false;CFGERR='SUPABASE_URL dan SUPABASE_KEY belum diisi di index.html.'}
+else if(typeof supabase==='undefined'){CFGERR='Pustaka Supabase gagal dimuat (cek koneksi internet atau pemblokir iklan).'}
+else{try{sb=supabase.createClient(SUPABASE_URL.trim(),SUPABASE_KEY.trim())}catch(e){CFGERR='Konfigurasi Supabase tidak valid: '+e.message}}
+const cekSb=()=>{if(sb)return true;toast(CFGERR,1);return false};
+window.addEventListener('error',e=>toast('Kesalahan skrip: '+e.message,1));
+window.addEventListener('unhandledrejection',e=>toast('Gagal: '+(e.reason&&e.reason.message||e.reason),1));
 let me=null,S={},G=[],view='dashboard';const can=()=>me&&me.role==='admin';
 function toast(m,bad){const t=document.createElement('div');t.textContent=m;if(bad)t.className='e';$('#toast').append(t);setTimeout(()=>t.remove(),3500)}
 const ok=(r,msg)=>{if(r.error){const m=r.error.message||'';toast(m.includes('duplicate')?'Data ganda: NIK/NPK atau absensi sudah ada':m.includes('Email not confirmed')?'Email belum dikonfirmasi. Buka email konfirmasi dari Supabase, atau matikan Confirm email di Authentication > Providers > Email.':m.includes('Invalid login')?'Email atau kata sandi salah, atau akun belum terdaftar. Gunakan EMAIL (bukan "admin") dan klik Daftar akun baru dulu.':m,1);return false}if(msg)toast(msg);return true};
 const modal=h=>{$('#dlg').innerHTML=h;$('#dlg').showModal()},closeM=()=>$('#dlg').close();
-$('#lf').onsubmit=async e=>{e.preventDefault();if(!sb)return;const r=await sb.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});ok(r)&&boot()};
-$('#su').onclick=async()=>{if(!sb)return;const r=await sb.auth.signUp({email:$('#em').value,password:$('#pw').value});if(ok(r)){toast('Akun dibuat. Jika diminta, konfirmasi email lalu masuk.');if(r.data.session)boot()}};
+$('#lf').onsubmit=async e=>{e.preventDefault();if(!cekSb())return;const r=await sb.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});ok(r)&&boot()};
+$('#su').onclick=async()=>{if(!cekSb())return;const r=await sb.auth.signUp({email:$('#em').value,password:$('#pw').value});if(ok(r)){toast('Akun dibuat. Jika diminta, konfirmasi email lalu masuk.');if(r.data.session)boot()}};
 $('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};$('#mb').onclick=()=>$('#sb').classList.toggle('open');
 async function boot(){const u=(await sb.auth.getUser()).data.user;if(!u)return;
  me=(await sb.from('profiles').select('*').eq('id',u.id).single()).data;if(!me){me={role:'kepala',email:u.email};toast('Profil peran tidak ditemukan. Jalankan perintah perbaikan admin di SQL Editor (lihat panduan).',1)}
