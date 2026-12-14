@@ -1,35 +1,53 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Absensi Guru Madrasah</title>
 <style>
-:root{--navy:#0b2545;--navy2:#13315c;--gold:#c9a227;--gold2:#f4e7b4;--bg:#f4f6fa;--line:#dde3ee;--mut:#5d6b82}
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:#17202e}
-h2,h3{font-family:Georgia,serif;color:var(--navy);margin:0 0 .5em}[hidden]{display:none!important}
-button,input,select{font:inherit}.btn{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:.5em 1em;cursor:pointer;min-height:38px}
-.btn.gold{background:var(--gold);color:var(--navy);font-weight:600}.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn.red{background:#b3261e}.btn.sm{padding:.2em .6em;min-height:30px;font-size:13px}
-input,select{border:1px solid var(--line);border-radius:8px;padding:.45em .6em;width:100%;min-height:38px;background:#fff}label{display:block;font-size:13px;color:var(--mut);margin:.5em 0 .2em}
-#login{position:fixed;inset:0;background:var(--navy);display:grid;place-items:center;padding:16px}#login form{background:#fff;padding:26px;border-radius:14px;width:100%;max-width:360px;border-top:6px solid var(--gold)}
-#app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}aside{background:var(--navy);color:#fff;padding:16px 10px;position:sticky;top:0;height:100vh}
-aside b{display:block;padding:0 8px 14px;font-family:Georgia,serif;border-bottom:1px solid #ffffff30;margin-bottom:8px}
-aside a{display:block;color:#dbe4f5;padding:10px 12px;border-radius:8px;cursor:pointer;margin:2px 0}aside a.on,aside a:hover{background:var(--navy2);box-shadow:inset 3px 0 var(--gold);color:#fff}
-main{padding:20px;min-width:0}.hero{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;border-radius:14px;padding:18px;margin-bottom:14px;border-bottom:4px solid var(--gold)}.hero h2{color:#fff;margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:14px}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
-.stat{border-left:5px solid var(--gold)}.stat b{display:block;font-size:28px;font-family:Georgia,serif;color:var(--navy)}.stat span{color:var(--mut);font-size:13px}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:12px}.bar>div{min-width:140px}.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
-table{border-collapse:collapse;width:100%;min-width:560px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{background:var(--navy);color:#fff;white-space:nowrap}
-.warn{background:#fff7e0;border-left:4px solid var(--gold);padding:8px 12px;border-radius:6px;margin:6px 0}
-#toast{position:fixed;right:14px;bottom:14px;display:grid;gap:8px;z-index:999}#toast div{padding:10px 16px;border-radius:8px;color:#fff;background:#1b7f4b}#toast .e{background:#b3261e}
-dialog{border:0;border-radius:14px;padding:20px;width:min(480px,94vw)}dialog::backdrop{background:#0b254599}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.top{display:none}#kop{display:none}
-@media(max-width:800px){#app{grid-template-columns:1fr}aside{position:fixed;left:-250px;width:240px;z-index:40;transition:left .2s}aside.open{left:0}.top{display:flex;gap:10px;align-items:center;background:var(--navy);color:#fff;padding:10px 14px}.row2{grid-template-columns:1fr}}
-@media print{aside,.top,.bar,.noprint,#toast{display:none!important}#app{display:block}main{padding:0}#kop{display:block!important;text-align:center;border-bottom:3px double #000;margin-bottom:10px}td,th{border:1px solid #888;font-size:11px;padding:3px 5px}th{background:#ddd!important;color:#000!important}.tw,.card{border:0}}
+:root{--pri:#1d4ed8;--side:#1e3a8f;--navy:#1e3a8f;--gold:#16a34a;--bg:#f1f5f9;--line:#e2e8f0;--mut:#64748b;--ink:#0f172a}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{color:var(--ink);margin:0 0 .4em;font-weight:700}h2{font-size:26px}[hidden]{display:none!important}
+button,input,select,textarea{font:inherit}.btn{background:var(--pri);color:#fff;border:0;border-radius:10px;padding:.5em 1.1em;cursor:pointer;min-height:40px;font-weight:600}.btn:hover{filter:brightness(1.1)}
+.btn.gold{background:#16a34a}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.red{background:#dc2626}.btn.sm{padding:.2em .7em;min-height:32px;font-size:13px}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+input,select,textarea{border:1px solid var(--line);border-radius:10px;padding:.45em .7em;width:100%;min-height:40px;background:#fff}label{display:block;font-size:13px;color:var(--mut);margin:.5em 0 .2em}
+#login{position:fixed;inset:0;background:linear-gradient(135deg,#1e3a8f 0%,#1d4ed8 50%,#0e75d0 100%);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;overflow:auto}
+#login form{background:#fff;padding:34px 32px 26px;border-radius:20px;width:100%;max-width:430px;box-shadow:0 24px 60px #0006;margin:auto}
+#lgl{width:76px;height:76px;border-radius:18px;background:#dbeafe;display:grid;place-items:center;font-size:40px;margin:0 auto 16px;overflow:hidden}#lgl img{width:100%;height:100%;object-fit:contain}
+#lgn{margin:0;text-align:center;color:#1e3a8f;font-size:22px;font-weight:800;text-transform:uppercase;line-height:1.25}#lgs{text-align:center;color:#64748b;font-size:13px;margin:6px 0 22px}
+#login label{color:#1e293b;font-weight:700;font-size:14px;margin:14px 0 6px}#login input{min-height:46px;border-color:#cbd5e1;font-size:15px}
+#login .go{width:100%;min-height:48px;font-size:16px;margin-top:22px}
+#login hr{border:0;border-top:1px solid #e2e8f0;margin:22px 0 14px}#login .ft{text-align:center;color:#64748b;font-size:12.5px;margin:0}
+#login .lk{display:block;margin:14px auto 0;background:none;border:0;color:#1d4ed8;font-weight:600;cursor:pointer;font-size:14px}
+#app{display:grid;grid-template-columns:265px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);color:#fff;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{display:flex;gap:12px;align-items:center;padding:18px 16px;border-bottom:1px solid #ffffff22}.brand b{display:block;line-height:1.2;font-size:17px}.brand small{color:#93c5fd;font-size:12px}
+.lg{width:46px;height:46px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:26px;flex:none;overflow:hidden}.lg img{width:100%;height:100%;object-fit:contain}
+#nav{flex:1;overflow:auto;padding:6px 10px}.gh{font-size:11px;font-weight:700;letter-spacing:.08em;color:#93c5fd;margin:16px 10px 6px}
+aside a{display:block;color:#e0e7ff;padding:10px 12px;border-radius:10px;margin:2px 0;cursor:pointer;font-weight:500}aside a.on{background:#2563eb;color:#fff;box-shadow:0 6px 16px #0003}aside a:hover:not(.on){background:#ffffff18}
+#out{margin:12px;background:#dc2626;color:#fff;text-align:center;font-weight:700}#out:hover{background:#b91c1c}
+.tb{display:flex;align-items:center;gap:12px;background:#fff;padding:12px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.tb b{flex:1;color:var(--side);font-size:15px}
+.pu{background:#dbeafe;color:#1e3a8f;border-radius:99px;padding:.3em .9em;font-weight:600;font-size:13px;white-space:nowrap}#mb{display:none}
+main{padding:24px;min-width:0}.ph{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;margin-bottom:18px}.ph p{margin:0;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:18px}
+.card,.sc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 3px #0f172a0d}.card{margin-bottom:16px}
+.sc{display:flex;gap:14px;align-items:center}.sc .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;flex:none}.sc b{display:block;font-size:26px;line-height:1.1}.sc span{color:var(--mut);font-size:13px}
+.hero{background:linear-gradient(120deg,#1e3a8f,#2563eb);color:#fff;border-radius:16px;padding:20px;margin-bottom:16px}.hero h2{color:#fff;margin:0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:14px}.bar>div{min-width:140px}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{background:#f8fafc;color:#334155;font-weight:700;white-space:nowrap}tr:last-child td{border-bottom:0}
+.pill{padding:3px 12px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.warn{background:#fffbeb;border-left:4px solid #f59e0b;padding:8px 12px;border-radius:8px;margin:6px 0}
+#toast{position:fixed;right:14px;bottom:14px;display:grid;gap:8px;z-index:999}#toast div{padding:10px 16px;border-radius:10px;color:#fff;background:#16a34a;box-shadow:0 6px 18px #0003}#toast .e{background:#dc2626}
+dialog{border:0;border-radius:16px;padding:22px;width:min(500px,94vw)}dialog::backdrop{background:#0f172a99}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}#kop{display:none}
+@media(max-width:860px){#app{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.sc{padding:12px;gap:10px}.sc .ic{width:42px;height:42px;font-size:20px}.sc b{font-size:22px}h2{font-size:21px}aside{position:fixed;left:-285px;width:270px;z-index:40;transition:left .2s}aside.open{left:0}#mb{display:block}.tb{padding:10px 14px}.tb b{font-size:13px}main{padding:14px}.row2{grid-template-columns:1fr}#rf{display:none}}
+@media print{aside,.tb,.bar,.noprint,#toast,.ph .btn{display:none!important}body{background:#fff}#app{display:block}main{padding:0}#kop{display:block!important;text-align:center;border-bottom:3px double #000;margin-bottom:10px}td,th{border:1px solid #888;font-size:11px;padding:3px 5px}th{background:#ddd!important}.tw,.card{border:0;box-shadow:none}}
 </style></head><body>
 <div id="cfg" class="warn" hidden>Isi <b>SUPABASE_URL</b> dan <b>SUPABASE_KEY</b> (anon public key) di bagian script index.html.</div>
-<div id="login"><form id="lf"><h2>Absensi Guru Madrasah</h2><p style="color:#5d6b82;margin-top:0">Tahun Pelajaran 2026/2027 · Kurikulum Merdeka</p>
-<label>Email (bukan nama pengguna)</label><input id="em" type="email" required placeholder="nama@email.com"><label>Kata sandi</label><input id="pw" type="password" minlength="6" required>
-<p><button class="btn gold" style="width:100%">Masuk</button></p><p><button type="button" class="btn ghost" id="su" style="width:100%">Daftar akun baru</button></p>
-<p style="font-size:12px;color:#5d6b82">Pengguna pertama yang mendaftar menjadi Admin, berikutnya Kepala Madrasah (hanya lihat).</p></form></div>
-<div id="app" hidden><aside id="sb"><b id="bn">Madrasah</b><nav id="nav"></nav><a id="out" style="color:#f4e7b4;margin-top:16px">Keluar</a></aside>
-<div><div class="top"><button class="btn gold sm" id="mb">☰</button><b>Absensi Guru Madrasah</b></div><main id="main"></main></div></div>
+<div id="login"><form id="lf"><div id="lgl">🕌</div><h1 id="lgn">Absensi Guru Madrasah</h1><p id="lgs">Sistem Absensi Guru • TP 2026/2027</p>
+<label for="em">👤 Email</label><input id="em" type="email" required placeholder="Masukkan email akun" autocomplete="username">
+<label for="pw">🔒 Kata sandi</label><input id="pw" type="password" minlength="6" required placeholder="Masukkan kata sandi" autocomplete="current-password">
+<button class="btn go">➜ Masuk Aplikasi</button><button type="button" class="lk" id="su">Belum punya akun? Daftar akun baru</button>
+<hr><p class="ft">Guru masuk dengan email yang didaftarkan admin untuk absen mandiri. Admin dan Kepala Madrasah mengelola data dan laporan. Pendaftar pertama otomatis menjadi Admin.</p></form></div>
+<div id="app" hidden><aside id="sb"><div id="bn" class="brand"></div><nav id="nav"></nav><a id="out">⏻ Keluar Sesi</a></aside>
+<div><div class="tb"><button class="btn sm" id="mb" aria-label="Menu">☰</button><b id="tt"></b><span class="pu" id="up"></span><button class="btn ghost sm" id="rf">↻ Segarkan</button></div><main id="main"></main></div></div>
 <div id="toast"></div><dialog id="dlg"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script><script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script>
@@ -43,7 +61,7 @@ const D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)},fmt=
 let sb=null,CFGERR='';
 if(!SUPABASE_URL||!SUPABASE_KEY){$('#cfg').hidden=false;CFGERR='SUPABASE_URL dan SUPABASE_KEY belum diisi di index.html.'}
 else if(typeof supabase==='undefined'){CFGERR='Pustaka Supabase gagal dimuat (cek koneksi internet atau pemblokir iklan).'}
-else{try{sb=supabase.createClient(SUPABASE_URL.trim(),SUPABASE_KEY.trim())}catch(e){CFGERR='Konfigurasi Supabase tidak valid: '+e.message}}
+else{try{sb=supabase.createClient(SUPABASE_URL.trim(),SUPABASE_KEY.trim(),{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true}})}catch(e){CFGERR='Konfigurasi Supabase tidak valid: '+e.message}}
 const cekSb=()=>{if(sb)return true;toast(CFGERR,1);return false};
 window.addEventListener('error',e=>toast('Kesalahan skrip: '+e.message,1));
 window.addEventListener('unhandledrejection',e=>toast('Gagal: '+(e.reason&&e.reason.message||e.reason),1));
@@ -53,24 +71,30 @@ const ok=(r,msg)=>{if(r.error){const m=r.error.message||'';toast(m.includes('dup
 const modal=h=>{$('#dlg').innerHTML=h;$('#dlg').showModal()},closeM=()=>$('#dlg').close();
 $('#lf').onsubmit=async e=>{e.preventDefault();if(!cekSb())return;const r=await sb.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});ok(r)&&boot()};
 $('#su').onclick=async()=>{if(!cekSb())return;const r=await sb.auth.signUp({email:$('#em').value,password:$('#pw').value});if(ok(r)){toast('Akun dibuat. Jika diminta, konfirmasi email lalu masuk.');if(r.data.session)boot()}};
-$('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};$('#mb').onclick=()=>$('#sb').classList.toggle('open');
+$('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};$('#mb').onclick=()=>$('#sb').classList.toggle('open');$('#rf').onclick=async()=>{await load();go(view);toast('Data diperbarui')};
 async function boot(){const u=(await sb.auth.getUser()).data.user;if(!u)return;
  me=(await sb.from('profiles').select('*').eq('id',u.id).single()).data;if(!me){me={role:'kepala',email:u.email};toast('Profil peran tidak ditemukan. Jalankan perintah perbaikan admin di SQL Editor (lihat panduan).',1)}
- await load();$('#login').hidden=true;$('#app').hidden=false;
- $('#nav').innerHTML=(me.role==='guru'?[['saya','🪪 Absen Saya']]:[['dashboard','🏫 Dashboard'],['guru','👩‍🏫 Data Guru'],['absensi','📝 Absensi Guru'],['rekap','📊 Rekapitulasi dan Laporan'],['pengaturan','⚙️ Pengaturan'],['riwayat','🕘 Riwayat Perubahan']]).map(([k,v])=>`<a data-k="${k}">${v}</a>`).join('');
- $('#nav').onclick=e=>{if(e.target.dataset.k){go(e.target.dataset.k);$('#sb').classList.remove('open')}};go(me.role==='guru'?'saya':'dashboard')}
+ await load();try{localStorage.setItem('ag_brand',JSON.stringify({nama:S.nama,logo:S.logo,tahun:S.tahun,semester:S.semester}))}catch(e){}$('#login').hidden=true;$('#app').hidden=false;
+ $('#nav').innerHTML=(me.role==='kiosk'?[['kiosk','🖥️ Kiosk Absensi']]:me.role==='guru'?[['saya','🪪 Absen Saya']]:[['#','MENU UTAMA'],['dashboard','📊 Dashboard Utama'],['#','DATA MASTER'],['guru','👩‍🏫 Data Guru'],['#','ABSENSI'],['absensi','📝 Absensi Guru'],['rekap','🧾 Rekapitulasi dan Laporan'],['#','PENGATURAN'],['pengaturan','🏫 Identitas dan Pengaturan'],['riwayat','🕘 Riwayat Perubahan']]).map(([k,v])=>k==='#'?`<div class="gh">${v}</div>`:`<a data-k="${k}">${v}</a>`).join('');
+ $('#nav').onclick=e=>{if(e.target.dataset.k){go(e.target.dataset.k);$('#sb').classList.remove('open')}};go(me.role==='kiosk'?'kiosk':me.role==='guru'?'saya':'dashboard')}
 async function load(){S=(await sb.from('pengaturan').select('*').eq('id',1).single()).data||{};G=(await sb.from('guru').select('*').order('nama')).data||[]}
-function go(v){view=v;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.k===v));$('#bn').innerHTML=(S.logo?`<img src="${S.logo}" alt="" style="height:34px;vertical-align:middle;background:#fff;border-radius:6px;margin-right:6px">`:'')+esc(S.nama||'Madrasah');R[v]()}
+function go(v){view=v;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.k===v));$('#bn').innerHTML=`<div class="lg">${S.logo?`<img src="${S.logo}" alt="">`:'🕌'}</div><div><b>${esc(S.nama||'Madrasah')}</b><small>TP ${esc(S.tahun||'')} - ${esc(S.semester||'')}</small></div>`;$('#tt').textContent=`${S.nama||'Madrasah'} (TP ${S.tahun||''} - ${S.semester||''})`;$('#up').textContent='👤 '+({admin:'Administrator',kepala:'Kepala Madrasah',guru:'Guru',kiosk:'Kiosk'}[me.role]||me.role);R[v]()}
 const R={};
 function range(t,d){const x=D(d);if(t==='harian')return[d,d];if(t==='mingguan'){const s=new Date(x);s.setDate(x.getDate()-((x.getDay()+6)%7));const e=new Date(s);e.setDate(s.getDate()+6);return[iso(s),iso(e)]}
  if(t==='bulanan')return[iso(new Date(x.getFullYear(),x.getMonth(),1)),iso(new Date(x.getFullYear(),x.getMonth()+1,0))];
  const[a,b]=(S.tahun||'2026/2027').split('/').map(Number);return S.semester==='Genap'?[b+'-01-01',b+'-06-30']:[a+'-07-01',a+'-12-31']}
 const hef=(a,b)=>{let n=0;for(let d=D(a);d<=D(b);d.setDate(d.getDate()+1))if((S.hari_efektif||[1,2,3,4,5,6]).includes(d.getDay()))n++;return n};
+const PC={'Hadir':['#dcfce7','#166534'],'Terlambat':['#fef3c7','#92400e'],'Izin':['#dbeafe','#1e40af'],'Sakit':['#ede9fe','#5b21b6'],'Dinas luar':['#ccfbf1','#115e59'],'Cuti':['#e2e8f0','#334155'],'Tanpa keterangan':['#fee2e2','#991b1b']};
+const pill=t=>{const c=PC[t]||['#e2e8f0','#334155'];return`<span class="pill" style="background:${c[0]};color:${c[1]}">${esc(t)}</span>`};
 R.dashboard=async()=>{const t=today(),a=(await sb.from('absensi').select('*').eq('tanggal',t)).data||[],n=s=>a.filter(r=>r.status===s).length,w=[];
  if(!S.nama||S.nama==='Madrasah')w.push('Identitas madrasah belum diisi.');if(!S.kepala)w.push('Nama kepala madrasah belum diisi.');if(!G.length)w.push('Data guru kosong.');else if(G.length>a.length)w.push(`${G.length-a.length} guru belum memiliki catatan absensi hari ini.`);
- $('#main').innerHTML=`<div class="hero"><h2>${esc(S.nama)}</h2><div>${esc(S.jenjang)} · Tahun Pelajaran ${esc(S.tahun)} · Semester ${esc(S.semester)} · Kurikulum Merdeka</div><div>${new Date().toLocaleDateString('id-ID',{dateStyle:'full'})} · ${esc(me.email)} (${can()?'Admin':'Kepala Madrasah'})</div></div>
- <div class="grid">${[['Jumlah guru',G.length],['Hadir',n('Hadir')+n('Terlambat')],['Izin',n('Izin')],['Sakit',n('Sakit')],['Tanpa keterangan',n('Tanpa keterangan')]].map(([x,y])=>`<div class="card stat"><b>${y}</b><span>${x}</span></div>`).join('')}</div>
- <div class="card"><h3>Notifikasi administrasi</h3>${w.length?w.map(x=>`<div class="warn">${esc(x)}</div>`).join(''):'Administrasi hari ini lengkap.'}</div>`};
+ const sc=(i,c,v,l)=>`<div class="sc"><div class="ic" style="background:${c[0]};color:${c[1]}">${i}</div><div><b>${v}</b><span>${l}</span></div></div>`;
+ const rows=a.slice().sort((x,y)=>(y.jam_masuk||'').localeCompare(x.jam_masuk||'')).slice(0,8).map(r=>{const g=G.find(z=>z.id===r.guru_id)||{};return`<tr><td><b>${esc(g.nama||'-')}</b></td><td>${esc(g.mapel||'-')}</td><td>${pill(r.status)}</td><td>${(r.jam_masuk||'-').slice(0,5)}</td><td>${(r.jam_pulang||'-').slice(0,5)}</td></tr>`}).join('');
+ $('#main').innerHTML=`<div class="ph"><div><h2>Dashboard Eksekutif Absensi</h2><p>Ringkasan data guru dan kehadiran hari ini, ${new Date().toLocaleDateString('id-ID',{dateStyle:'full'})}.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="d1">📋 Rekap dan Laporan</button>${can()?'<button class="btn gold" id="d2">+ Input Absensi</button>':''}</div></div>
+ <div class="grid">${sc('🎓',['#dbeafe','#1d4ed8'],G.length,'Total Guru Terdaftar')+sc('✅',['#dcfce7','#16a34a'],n('Hadir')+n('Terlambat'),'Hadir Hari Ini')+sc('📄',['#dbeafe','#1d4ed8'],n('Izin'),'Izin')+sc('🤒',['#ede9fe','#6d28d9'],n('Sakit'),'Sakit')+sc('⚠️',['#fee2e2','#dc2626'],n('Tanpa keterangan'),'Tanpa Keterangan')+sc('⏳',['#fef3c7','#d97706'],Math.max(0,G.length-a.length),'Belum Diabsen')}</div>
+ <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px"><h3 style="margin:0">🗓️ Absensi Hari Ini</h3><button class="btn ghost sm" id="d3">Lihat Semua Absensi</button></div><div class="tw"><table><thead><tr><th>Nama Guru</th><th>Mata Pelajaran</th><th>Status</th><th>Jam Masuk</th><th>Jam Pulang</th></tr></thead><tbody>${rows||'<tr><td colspan="5">Belum ada absensi hari ini.</td></tr>'}</tbody></table></div></div>
+ <div class="card"><h3>Notifikasi administrasi</h3>${w.length?w.map(x=>`<div class="warn">${esc(x)}</div>`).join(''):'Administrasi hari ini lengkap.'}</div>`;
+ $('#d1').onclick=()=>go('rekap');$('#d3').onclick=()=>go('absensi');if(can())$('#d2').onclick=()=>go('absensi')};
 R.guru=()=>{$('#main').innerHTML=`<h2>Data Guru</h2><div class="bar"><div style="flex:1"><label>Cari</label><input id="q"></div>${can()?'<button class="btn gold" id="add">+ Tambah guru</button><button class="btn ghost" id="imp">Impor Excel</button><button class="btn ghost" id="tpl">Unduh templat</button><input type="file" id="fi" accept=".xlsx,.xls,.csv" hidden>':''}<button class="btn ghost" id="kt">Cetak semua kartu QR</button></div><div class="tw"><table><thead><tr><th>Nama</th><th>NIK/NPK</th><th>JK</th><th>HP</th><th>Mapel</th><th class="noprint">Aksi</th></tr></thead><tbody id="tb"></tbody></table></div>`;
  const draw=()=>{const q=$('#q').value.toLowerCase();$('#tb').innerHTML=G.filter(g=>(g.nama+g.nik+(g.mapel||'')).toLowerCase().includes(q)).map(g=>`<tr><td>${esc(g.nama)}</td><td>${esc(g.nik)}</td><td>${g.jk}</td><td>${esc(g.hp||'-')}</td><td>${esc(g.mapel||'-')}</td><td class="noprint"><button class="btn sm ghost" data-q="${g.id}">QR</button> ${can()?`<button class="btn sm" data-e="${g.id}">Edit</button> <button class="btn sm red" data-d="${g.id}">Hapus</button>`:''}</td></tr>`).join('')||'<tr><td colspan="6">Belum ada data.</td></tr>'};
  draw();$('#q').oninput=draw;$('#kt').onclick=()=>G.length?kartu(G):toast('Belum ada guru',1);if(can()){$('#add').onclick=()=>fg();$('#imp').onclick=()=>$('#fi').click();$('#fi').onchange=e=>impor(e.target.files[0]);$('#tpl').onclick=()=>XLSX.writeFile((()=>{const w=XLSX.utils.book_new();XLSX.utils.book_append_sheet(w,XLSX.utils.aoa_to_sheet([['Nama','NIK/NPK','JK','HP','Mapel','Email'],['Contoh Guru','198001012005011001','L','081234567890','Matematika','guru@email.com']]),'Guru');return w})(),'templat-data-guru.xlsx')}
@@ -118,5 +142,19 @@ R.saya=async()=>{const t=today(),g=G[0];if(!g){$('#main').innerHTML='<h2>Absen S
  <h3 style="margin-top:16px">Riwayat 31 hari terakhir</h3><div class="tw"><table><thead><tr><th>Tanggal</th><th>Status</th><th>Masuk</th><th>Pulang</th><th>Keterangan</th></tr></thead><tbody>${a.map(x=>`<tr><td>${fmt(x.tanggal)}</td><td>${x.status}</td><td>${hm(x.jam_masuk)}</td><td>${hm(x.jam_pulang)}</td><td>${esc(x.keterangan)}</td></tr>`).join('')||'<tr><td colspan="5">Belum ada riwayat.</td></tr>'}</tbody></table></div>`;
  const run=async(fn,args)=>{if(ok(await sb.rpc(fn,args),'Absensi tercatat'))R.saya()};
  if($('#bm'))$('#bm').onclick=()=>run('absen_masuk',{p_status:$('#ms').value,p_ket:$('#mk').value||null});if($('#bp'))$('#bp').onclick=()=>run('absen_pulang',{})};
+
+let idle;const rst=()=>{clearTimeout(idle);if(me&&me.role!=='kiosk')idle=setTimeout(async()=>{await sb.auth.signOut();location.reload()},15*60*1000)};
+['click','keydown','mousemove','touchstart'].forEach(ev=>addEventListener(ev,rst));
+R.kiosk=()=>{clearInterval(window.kt);$('#main').innerHTML=`<div class="hero" style="text-align:center"><h2 style="font-size:30px">${esc(S.nama)}</h2><div id="jam" style="font-size:42px;font-family:Georgia,serif"></div></div>
+ <div class="card" style="max-width:560px;margin:auto;text-align:center"><div class="row2"><button class="btn" data-a="masuk" style="min-height:56px;font-size:18px">Absen Masuk</button><button class="btn" data-a="pulang" style="min-height:56px;font-size:18px">Absen Pulang</button></div>
+ <label style="font-size:15px;margin-top:14px">Pindai kartu QR dengan scanner USB, atau ketik NIK/NPK lalu tekan Enter</label><input id="nk" autocomplete="off" style="font-size:24px;text-align:center"><div id="hs" style="margin-top:14px;font-size:20px;font-weight:600;min-height:60px"></div></div>`;
+ const tk=()=>$('#jam')&&($('#jam').textContent=new Date().toLocaleString('id-ID',{dateStyle:'full',timeStyle:'medium'}));tk();window.kt=setInterval(tk,1000);
+ let mode='masuk';const bs=document.querySelectorAll('[data-a]'),pick=b=>{mode=b.dataset.a;bs.forEach(x=>{x.className='btn'+(x===b?' gold':'')});$('#nk').focus()};bs.forEach(b=>b.onclick=()=>pick(b));pick(bs[0]);
+ $('#main').onclick=e=>{if(e.target.tagName!=='BUTTON')$('#nk').focus()};
+ $('#nk').onkeydown=async e=>{if(e.key!=='Enter')return;const nik=e.target.value.trim();e.target.value='';if(!nik)return;const r=await sb.rpc('kiosk_absen',{p_nik:nik,p_aksi:mode}),h=$('#hs');
+  h.style.color=r.error?'#b3261e':'#1b7f4b';h.textContent=r.error?r.error.message:'✔ '+r.data;clearTimeout(window.kh);window.kh=setTimeout(()=>{h.textContent=''},8000);$('#nk').focus()}};
+function brandLogin(b){b=b||{};$('#lgl').innerHTML=b.logo?`<img src="${b.logo}" alt="">`:'🕌';$('#lgn').textContent=(b.nama&&b.nama!=='Madrasah')?b.nama:'Absensi Guru Madrasah';$('#lgs').textContent='Sistem Absensi Guru • TP '+(b.tahun||'2026/2027')+(b.semester?' - '+b.semester:'')}
+try{brandLogin(JSON.parse(localStorage.getItem('ag_brand')||'null'))}catch(e){brandLogin()}
+if(sb)sb.from('pengaturan').select('nama,logo,tahun,semester').eq('id',1).single().then(r=>{if(r&&r.data){brandLogin(r.data);try{localStorage.setItem('ag_brand',JSON.stringify(r.data))}catch(e){}}});
 if(sb)sb.auth.getSession().then(({data})=>data.session&&boot());
 </script></body></html>
